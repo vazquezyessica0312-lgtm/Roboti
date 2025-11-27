@@ -1,0 +1,317 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Impresión 3D</title>
+<link href="jquery/jquery-ui.css" rel="stylesheet">
+
+<link href="estilos.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<div id="contenedor">
+			<div id="encabezado">
+
+			<!-- LIBRERÍAS JQUERY Y JSSOR (para el slider de imágenes) -->
+			<script type="text/javascript" src="jquery-slider/js/jquery-1.9.1.min.js"></script>
+			<script type="text/javascript" src="jquery-slider/js/jssor.js"></script>
+			<script type="text/javascript" src="jquery-slider/js/jssor.slider.js"></script>
+
+			<!-- CONFIGURACIÓN DEL SLIDER -->
+			<script>
+				jQuery(document).ready(function ($) {
+
+				
+					var _SlideshowTransitions = [
+						
+						{ $Duration: 1300, x: -0.3, $During: { $Left: [0.3, 0.7] }, $Easing: { $Left: $JssorEasing$.$EaseInCubic, $Opacity: $JssorEasing$.$EaseLinear }, $Opacity: 2 },
+						
+						{ $Duration: 1300, x: 0.3, $SlideOut: true, $Easing: { $Left: $JssorEasing$.$EaseInCubic, $Opacity: $JssorEasing$.$EaseLinear }, $Opacity: 2 }
+					];
+
+					// OPCIONES PRINCIPALES DEL SLIDER
+					var options = {
+						$AutoPlay: true,              // El slider se reproduce automáticamente
+						$AutoPlayInterval: 4000,      // Tiempo entre imágenes (4 segundos)
+						$PauseOnHover: 1,             // Pausa cuando el mouse pasa por arriba
+						$ArrowKeyNavigation: true,    // Permite moverse con las flechas del teclado
+						$SlideDuration: 500,          // Duración de la transición (0.5 segundos)
+						$SlideSpacing: 0,             // Espacio entre imágenes
+						$DisplayPieces: 1,            // Muestra una imagen a la vez
+						$PlayOrientation: 1,          // Movimiento horizontal
+						$DragOrientation: 3,          // Permite arrastrar en ambas direcciones
+
+						// Opciones de los distintos navegadores (balas, flechas, miniaturas)
+						$SlideshowOptions: {
+							$Class: $JssorSlideshowRunner$,
+							$Transitions: _SlideshowTransitions,
+							$TransitionsOrder: 1,
+							$ShowLink: true
+						},
+						$BulletNavigatorOptions: {
+							$Class: $JssorBulletNavigator$,
+							$ChanceToShow: 2,
+							$SpacingX: 10,
+							$SpacingY: 10
+						},
+						$ArrowNavigatorOptions: {
+							$Class: $JssorArrowNavigator$,
+							$ChanceToShow: 2,
+							$AutoCenter: 2
+						},
+						$ThumbnailNavigatorOptions: {
+							$Class: $JssorThumbnailNavigator$,
+							$ChanceToShow: 2,
+							$ActionMode: 0,
+							$DisableDrag: true
+						}
+					};
+
+					// CREA EL SLIDER CON LAS OPCIONES ANTERIORES
+					var jssor_sliderb = new $JssorSlider$("sliderb_container", options);
+
+					// ---------- CÓDIGO RESPONSIVE ----------
+					function ScaleSlider() {
+						var parentWidth = jssor_sliderb.$Elmt.parentNode.clientWidth;
+						if (parentWidth)
+							jssor_sliderb.$ScaleWidth(Math.min(parentWidth, 1300));
+						else
+							window.setTimeout(ScaleSlider, 30);
+					}
+
+					ScaleSlider();
+					$(window).bind("load", ScaleSlider);
+					$(window).bind("resize", ScaleSlider);
+					$(window).bind("orientationchange", ScaleSlider);
+				});
+			</script>
+
+			<!-- ================= SLIDER DE IMÁGENES ================= -->
+			<div id="sliderb_container" style="position: relative; margin: 0 auto; width: 1300px;
+				height: 250px; overflow: hidden;">
+
+				<!-- Pantalla de carga -->
+				<div u="loading" style="position: absolute; top: 0px; left: 0px;">
+					<div style="filter: alpha(opacity=70); opacity:0.7; background-color: #000; width: 100%;height:100%;"></div>
+					<div style="background: url(jquery-slider/img/loading.gif) no-repeat center center;
+						width: 100%;height:100%;"></div>
+				</div>
+
+				<!-- Contenedor de las diapositivas -->
+				<div u="slides" style="cursor: move; position: absolute; left: 0px; top: 0px; width: 1300px; height: 250px; overflow: hidden;">
+					<!-- Cada div es una imagen del slider -->
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider1.png"/></div>
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider2.png"/></div>
+						
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider3.png"/>
+						</div>
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider4.png"/>
+	
+				</div>
+
+				<!-- Navegador de miniaturas (parte inferior del slider) -->
+				<!--<div u="thumbnavigator" style="position: absolute; bottom: 0px; left: 0px; height:45px; width:900px;">
+					<div style="opacity:0.4; background-color: #000000; width: 100%; height: 100%;"></div>
+					<div u="slides">
+						<div u="prototype" style="POSITION: absolute; WIDTH: 600px; HEIGHT: 45px;">
+							<div u="thumbnailtemplate" style="font-family: verdana; color:#fff; line-height: 45px; font-size:20px; padding-left:10px;"></div>
+						</div>
+					</div>
+				</div>-->
+
+				<!-- Navegador puntitos -->
+				<style>
+					.jssorb01 { position: absolute; }
+					.jssorb01 div, .jssorb01 div:hover, .jssorb01 .av {
+						width: 12px; height: 12px; opacity: .7; cursor: pointer; border: #000 1px solid;
+					}
+					.jssorb01 div { background-color: gray; }
+					.jssorb01 div:hover, .jssorb01 .av:hover { background-color: #d3d3d3; }
+					.jssorb01 .av { background-color: #fff; }
+					.jssorb01 .dn, .jssorb01 .dn:hover { background-color: #555555; }
+				</style>
+				<div u="navigator" class="jssorb01" style="bottom: 16px; right: 10px;">
+					<div u="prototype"></div>
+				</div>
+
+				<!-- Flechas izquierda/derecha del slider -->
+				<style>
+					.jssora05l, .jssora05r {
+						display: block;
+						position: absolute;
+						width: 40px;
+						height: 40px;
+						cursor: pointer;
+						background: url(jquery-slider/img/a17.png) no-repeat;
+						overflow: hidden;
+					}
+					.jssora05l { background-position: -10px -40px; }
+					.jssora05r { background-position: -70px -40px; }
+					.jssora05l:hover { background-position: -130px -40px; }
+					.jssora05r:hover { background-position: -190px -40px; }
+					.jssora05l.jssora05ldn { background-position: -250px -40px; }
+					.jssora05r.jssora05rdn { background-position: -310px -40px; }
+				</style>
+
+				<!-- Botones de navegación del slider -->
+				<span u="arrowleft" class="jssora05l" style="top: 123px; left: 8px;"></span>
+				<span u="arrowright" class="jssora05r" style="top: 123px; right: 8px;"></span>
+
+				<a style="display: none" href="http://www.jssor.com">Image Slider</a>
+			</div>
+		</div>
+		<!-- =================== FIN ENCABEZADO =================== -->
+
+		<!-- =================== MENÚ DE NAVEGACIÓN =================== -->
+		<div id="botonera">
+			<ul>
+				<li><a href="index.html">INICIO</a></li>
+				<li><a href="robotica.html">ROBÓTICA</a></li>
+				<li><a href="impresion3D.html">IMPRESIÓN 3D</a></li>
+				
+				<li><a href="proyectosExperiencias.html">PROYECTOS</a></li>
+				<li><a href="recursosContacto.html">CONTACTO</a></li>
+			</ul>
+		</div>
+				<div id="centro">
+			 <div id="caja11">
+   <h2>Del diseño digital a la creación física</h2>
+  <p>La impresión 3D o fabricación aditiva consiste en crear objetos tridimensionales a partir de modelos digitales.
+Este proceso se realiza depositando material capa por capa hasta formar la figura final.
+Es una herramienta versátil que une creatividad, diseño, ingeniería y sostenibilidad.</p>
+					  <br>
+					   
+	<img src="img/Impresion3D.png" width="540" height="300" alt="colegio"/>
+	
+			</div><!--cierra caja1.1-->
+							<div id="caja22">	
+<h4>Programas</h4>	
+		<ul>
+        <li><a href="https://www.creality.com/download#flagship-series" target="_blank">Creality Slicer</a></li>
+			
+        <li><a href="https://ultimaker.com/es/software/ultimaker-cura/" target="_blank">Cura Slicer</a></li>
+			
+        <li><a href="https://www.crealitycloud.com/" target="_blank">Creality Cloud</a></li>
+			
+        <li><a href="https://grid.space/kiri/" target="_blank">Kiri (online)</a></li>
+      </ul>
+	
+<br>
+<h4>Modelos 3D</h4>				
+<ul>
+        <li><a href="https://cults3d.com/es" target="_blank">Cults 3D</a></li>
+			
+        <li><a href="https://www.thingiverse.com/" target="_blank">Thingiverse</a></li>
+			
+        <li><a href="https://www.tinkercad.com/" target="_blank">Tinkercad</a></li>
+			
+        <li><a href="https://www.printables.com/model" target="_blank">Printables</a></li>
+      </ul>
+		<br>
+<h4>Soporte</h4>				
+<ul>
+        <li><a href="https://www.youtube.com/watch?v=IaDyQcnXHv4" target="_blank">Unboxing + Armado</a></li>
+			
+        <li><a href="https://www.youtube.com/shorts/A1LLifOM91E" target="_blank">Extrusor Tapado</a></li>
+			
+        <li><a href="https://www.youtube.com/watch?v=lqcPkMCZQ1w&t=204s" target="_blank">Nueva Tarjeta SD o MicroSD</a></li>
+			
+        <li><a href="https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2Fpbatard%2Frufus%2Freleases%2Fdownload%2Fv4.9%2Frufus-4.9p.exe&sa=D&sntz=1&usg=AOvVaw3LIk6uCBIg0Kxaz9VqSKAP" target="_blank">Rufus para formatear SD</a></li>
+      </ul>
+			</div><!--cierra caja2.2-->
+				  
+				  
+				  
+<br>
+								<br>
+
+													<br>
+						<br>
+								<br>
+
+													<br>
+					
+					
+					<!-- Accordion -->
+<h2 class="demoHeaders">Acordeón informativo</h2>
+<div id="accordion">
+	
+	<h3>📄¿Cómo funciona una impresora 3D?</h3>
+		<div>
+			<img src="img/accordion1.png" alt="casa campo">
+				<div class="textos">
+					<p> El proceso comienza con el diseño del modelo en un software como Tinkercad o Fusion 360. Luego, el archivo se convierte en instrucciones para la impresora (G-code). La máquina deposita capas de material fundido, normalmente plástico PLA o ABS, hasta formar el objeto completo.</p>
+		
+				</div><!--cierra class1-->
+		</div><!--cierra 1er accordion-->
+	
+	<h3>🧠Beneficios educativos</h3>
+		<div>
+			<img src="img/accordion2.png" alt="imprresora">
+				<div class="textos">
+					<p>* Desarrolla habilidades espaciales y creativas.</p>
+					<p>* Promueve la resolución de problemas.</p>
+					<p>* Fomenta la planificación y la precisión.</p>
+					<p>* Motiva el aprendizaje interdisciplinario.</p>
+				</div><!--cierra class1-->
+		</div><!--cierra 2do accordion-->
+	
+	<h3>🌱 Sostenibilidad e innovación</h3>
+		<div>
+			<img src="img/accordion3.png" alt="impresora">
+				<div class="textos">
+					<p> Muchas escuelas utilizan materiales biodegradables y reutilizan filamentos reciclados. Además, la impresión 3D reduce desperdicios, ya que solo se utiliza la cantidad exacta de material.</p>
+		
+				</div><!--cierra class1-->
+		</div><!--cierra 3er accordion-->
+	
+		<h3>💡 Ejemplos prácticos</h3>
+		<div>
+			<img src="img/accordion4.png" alt="impresora">
+				<div class="textos">
+					<p>* Creación de maquetas escolares.</p>
+					<p>* Fabricación de piezas para robots.</p>
+					<p>* Producción de herramientas adaptadas.</p>
+					<p>* Diseño de prótesis personalizadas.</p>
+		
+				</div><!--cierra class1-->
+			</div><!--cierra 4to accordion-->
+	
+</div>	<!--cierra Accordion-->	
+					
+					
+					
+					
+					
+			</div><!--cierra centro-->
+	<div id="pie">
+  <div id="pie-contenido">
+    <p class="frase">Vázquez Yessica — “La tecnología no reemplaza al docente, lo potencia”.</p>
+
+    <div id="redes">
+      <p>Seguinos en nuestras redes:</p>
+      <ul>
+        <li><a href="https://www.facebook.com/facebook/" target="_blank"><img src="img/facebook.png" alt="Facebook" width="35" height="35"></a></li>
+        <li><a href="https://www.youtube.com/" target="_blank"><img src="img/youtube.png" alt="YouTube" width="35" height="35"></a></li>
+        <li><a href="https://x.com/" target="_blank"><img src="img/x.png" alt="X" width="35" height="35"></a></li>
+        <li><a href="https://www.instagram.com/?flo=true" target="_blank"><img src="img/instagram.png" alt="Instagram" width="35" height="35"></a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy">© 2025 Todos los derechos reservados</p>
+</div>
+	</div><!--cierra contenedor-->
+
+	<script src="jquery/external/jquery/jquery.js"></script>
+<script src="jquery/jquery-ui.js"></script>
+<script>
+$( "#accordion" ).accordion();
+	$( "#tabs" ).tabs();
+
+	</script>
+	
+</body>
+</html>

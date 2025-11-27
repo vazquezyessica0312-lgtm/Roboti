@@ -1,0 +1,309 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Robótica</title>
+<link href="jquery/jquery-ui.css" rel="stylesheet">
+
+<link href="estilos.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<div id="contenedor">
+				<div id="encabezado">
+
+			<!-- LIBRERÍAS JQUERY Y JSSOR (para el slider de imágenes) -->
+			<script type="text/javascript" src="jquery-slider/js/jquery-1.9.1.min.js"></script>
+			<script type="text/javascript" src="jquery-slider/js/jssor.js"></script>
+			<script type="text/javascript" src="jquery-slider/js/jssor.slider.js"></script>
+
+			<!-- CONFIGURACIÓN DEL SLIDER -->
+			<script>
+				jQuery(document).ready(function ($) {
+
+				
+					var _SlideshowTransitions = [
+						
+						{ $Duration: 1300, x: -0.3, $During: { $Left: [0.3, 0.7] }, $Easing: { $Left: $JssorEasing$.$EaseInCubic, $Opacity: $JssorEasing$.$EaseLinear }, $Opacity: 2 },
+						
+						{ $Duration: 1300, x: 0.3, $SlideOut: true, $Easing: { $Left: $JssorEasing$.$EaseInCubic, $Opacity: $JssorEasing$.$EaseLinear }, $Opacity: 2 }
+					];
+
+					// OPCIONES PRINCIPALES DEL SLIDER
+					var options = {
+						$AutoPlay: true,              // El slider se reproduce automáticamente
+						$AutoPlayInterval: 4000,      // Tiempo entre imágenes (4 segundos)
+						$PauseOnHover: 1,             // Pausa cuando el mouse pasa por arriba
+						$ArrowKeyNavigation: true,    // Permite moverse con las flechas del teclado
+						$SlideDuration: 500,          // Duración de la transición (0.5 segundos)
+						$SlideSpacing: 0,             // Espacio entre imágenes
+						$DisplayPieces: 1,            // Muestra una imagen a la vez
+						$PlayOrientation: 1,          // Movimiento horizontal
+						$DragOrientation: 3,          // Permite arrastrar en ambas direcciones
+
+						// Opciones de los distintos navegadores (balas, flechas, miniaturas)
+						$SlideshowOptions: {
+							$Class: $JssorSlideshowRunner$,
+							$Transitions: _SlideshowTransitions,
+							$TransitionsOrder: 1,
+							$ShowLink: true
+						},
+						$BulletNavigatorOptions: {
+							$Class: $JssorBulletNavigator$,
+							$ChanceToShow: 2,
+							$SpacingX: 10,
+							$SpacingY: 10
+						},
+						$ArrowNavigatorOptions: {
+							$Class: $JssorArrowNavigator$,
+							$ChanceToShow: 2,
+							$AutoCenter: 2
+						},
+						$ThumbnailNavigatorOptions: {
+							$Class: $JssorThumbnailNavigator$,
+							$ChanceToShow: 2,
+							$ActionMode: 0,
+							$DisableDrag: true
+						}
+					};
+
+					// CREA EL SLIDER CON LAS OPCIONES ANTERIORES
+					var jssor_sliderb = new $JssorSlider$("sliderb_container", options);
+
+					// ---------- CÓDIGO RESPONSIVE ----------
+					function ScaleSlider() {
+						var parentWidth = jssor_sliderb.$Elmt.parentNode.clientWidth;
+						if (parentWidth)
+							jssor_sliderb.$ScaleWidth(Math.min(parentWidth, 1300));
+						else
+							window.setTimeout(ScaleSlider, 30);
+					}
+
+					ScaleSlider();
+					$(window).bind("load", ScaleSlider);
+					$(window).bind("resize", ScaleSlider);
+					$(window).bind("orientationchange", ScaleSlider);
+				});
+			</script>
+
+			<!-- ================= SLIDER DE IMÁGENES ================= -->
+			<div id="sliderb_container" style="position: relative; margin: 0 auto; width: 1300px;
+				height: 250px; overflow: hidden;">
+
+				<!-- Pantalla de carga -->
+				<div u="loading" style="position: absolute; top: 0px; left: 0px;">
+					<div style="filter: alpha(opacity=70); opacity:0.7; background-color: #000; width: 100%;height:100%;"></div>
+					<div style="background: url(jquery-slider/img/loading.gif) no-repeat center center;
+						width: 100%;height:100%;"></div>
+				</div>
+
+				<!-- Contenedor de las diapositivas -->
+				<div u="slides" style="cursor: move; position: absolute; left: 0px; top: 0px; width: 1300px; height: 250px; overflow: hidden;">
+					<!-- Cada div es una imagen del slider -->
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider1.png"/></div>
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider2.png"/></div>
+						
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider3.png"/>
+						</div>
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider4.png"/>
+	
+				</div>
+
+				<!-- Navegador de miniaturas (parte inferior del slider) -->
+				<!--<div u="thumbnavigator" style="position: absolute; bottom: 0px; left: 0px; height:45px; width:900px;">
+					<div style="opacity:0.4; background-color: #000000; width: 100%; height: 100%;"></div>
+					<div u="slides">
+						<div u="prototype" style="POSITION: absolute; WIDTH: 600px; HEIGHT: 45px;">
+							<div u="thumbnailtemplate" style="font-family: verdana; color:#fff; line-height: 45px; font-size:20px; padding-left:10px;"></div>
+						</div>
+					</div>
+				</div>-->
+
+				<!-- Navegador puntitos -->
+				<style>
+					.jssorb01 { position: absolute; }
+					.jssorb01 div, .jssorb01 div:hover, .jssorb01 .av {
+						width: 12px; height: 12px; opacity: .7; cursor: pointer; border: #000 1px solid;
+					}
+					.jssorb01 div { background-color: gray; }
+					.jssorb01 div:hover, .jssorb01 .av:hover { background-color: #d3d3d3; }
+					.jssorb01 .av { background-color: #fff; }
+					.jssorb01 .dn, .jssorb01 .dn:hover { background-color: #555555; }
+				</style>
+				<div u="navigator" class="jssorb01" style="bottom: 16px; right: 10px;">
+					<div u="prototype"></div>
+				</div>
+
+				<!-- Flechas izquierda/derecha del slider -->
+				<style>
+					.jssora05l, .jssora05r {
+						display: block;
+						position: absolute;
+						width: 40px;
+						height: 40px;
+						cursor: pointer;
+						background: url(jquery-slider/img/a17.png) no-repeat;
+						overflow: hidden;
+					}
+					.jssora05l { background-position: -10px -40px; }
+					.jssora05r { background-position: -70px -40px; }
+					.jssora05l:hover { background-position: -130px -40px; }
+					.jssora05r:hover { background-position: -190px -40px; }
+					.jssora05l.jssora05ldn { background-position: -250px -40px; }
+					.jssora05r.jssora05rdn { background-position: -310px -40px; }
+				</style>
+
+				<!-- Botones de navegación del slider -->
+				<span u="arrowleft" class="jssora05l" style="top: 123px; left: 8px;"></span>
+				<span u="arrowright" class="jssora05r" style="top: 123px; right: 8px;"></span>
+
+				<a style="display: none" href="http://www.jssor.com">Image Slider</a>
+			</div>
+		</div>
+		<!-- =================== FIN ENCABEZADO =================== -->
+
+		<!-- =================== MENÚ DE NAVEGACIÓN =================== -->
+		<div id="botonera">
+			<ul>
+				<li><a href="index.html">INICIO</a></li>
+				<li><a href="robotica.html">ROBÓTICA</a></li>
+				<li><a href="impresion3D.html">IMPRESIÓN 3D</a></li>
+				
+				<li><a href="proyectosExperiencias.html">PROYECTOS</a></li>
+				<li><a href="recursosContacto.html">CONTACTO</a></li>
+			</ul>
+		</div>
+				<div id="centro">
+							<div id="caja1robotica">
+	<h2>La robótica: el arte de crear movimiento</h2>
+   <p>La robótica es una rama de la ingeniería que integra mecánica, electrónica, informática y diseño para construir sistemas automáticos capaces de ejecutar tareas.
+
+	   Un robot puede parecer una máquina compleja, pero detrás de cada movimiento hay lógica, sensores y programación.
+En la educación, los robots se transforman en una herramienta didáctica que estimula la curiosidad, el razonamiento lógico y la experimentación. </p>
+								<br>
+  
+	<img src="img/robotica.png" width="540" height="330" alt="robotica"/>
+	
+			</div><!--cierra caja1-->
+					
+	<div id="caja2robotica">
+<div class="cajasrobotica">
+	<h4>🔹 Descubrir</h4>
+  <p>Los estudiantes exploran el mundo de la robótica desde el juego y la curiosidad. Aprenden a observar, experimentar y entender cómo los robots pueden moverse y responder al entorno.</p>
+	
+			</div><!--cierra cajas1-->
+		
+					
+					<div class="cajasrobotica">
+	<h4>🔹 Crear</h4>
+  <p>Con imaginación y trabajo en equipo, comienzan a construir y programar robots sencillos. Aprenden cómo los sensores, motores y comandos se combinan para dar vida a sus ideas.</p>
+	
+			</div><!--cierra cajas2-->
+					
+					<div class="cajasrobotica">
+	<h4>🔹 Innovar</h4>
+  <p>Aplican sus conocimientos para desarrollar proyectos más avanzados y creativos. Diseñan robots autónomos, resuelven desafíos reales y se preparan para el futuro tecnológico.</p>
+	
+				</div><!--cierra cajas3-->
+		</div><!--cierra caja2-->
+			
+					
+					<!-- Tabs -->
+													<br>
+								<br>
+
+													<br>
+						<br>
+								<br>
+
+													<br>
+
+<h2 class="demoHeaders">Fichas informativas</h2>
+<div id="tabs">
+	<ul>
+		<li><a href="#tabs-1">🧩¿Qué es un robot?</a></li>
+		<li><a href="#tabs-2">⚙️Componentes básicos</a></li>
+		<li><a href="#tabs-3">🤖Robótica educativa</a></li>
+		<li><a href="#tabs-4">🧰Tipos de robots</a></li>
+
+		</ul>
+	<div id="tabs-1">
+		<img src="img/componentes.png" alt="¿Qué es un robot?">
+				<div class="textos">
+					<p> Un robot es un sistema mecánico programable diseñado para realizar acciones. Puede moverse, girar, detectar obstáculos o responder a órdenes humanas.
+Su estructura puede ser tan simple como un pequeño coche con sensores o tan compleja como un brazo industrial que ensambla automóviles.</p>
+		
+				</div><!--cierra class1-->
+	</div><!--Cierran ficha 1-->
+	<div id="tabs-2">
+		<img src="img/componentes.png" alt="Componentes básicos">
+				<div class="textos">
+					<p>Los robots educativos suelen incluir:</p>
+<p>* Sensores: detectan luz, temperatura, distancia o sonido.</p>
+<p>* Actuadores: permiten movimiento (motores, servos).</p>
+<p>* Placa controladora: interpreta señales y ejecuta acciones (Arduino, Raspberry Pi).</p>
+<p>* Estructura: puede fabricarse con piezas de plástico, metal o incluso impresas en 3D.</p>
+				</div><!--cierra class1-->
+	</div><!--Cierran ficha 2-->
+	<div id="tabs-3">
+		<img src="img/componentes.png" alt="Robótica educativa">
+				<div class="textos">
+					<p>Permite a los estudiantes aprender a través del juego, el ensayo y el error. No se trata de memorizar, sino de experimentar y descubrir.
+Los proyectos de robótica promueven la interdisciplinariedad: combinan matemática, física, arte, comunicación y programación.</p>
+					
+		
+				</div><!--cierra class1-->
+	</div><!--Cierran ficha 3-->
+	<div id="tabs-4">
+		<img src="img/componentes.png" alt="Tipos de robots">
+				<div class="textos">
+<p>* Móviles: se desplazan por el suelo.</p>
+
+<p>* Manipuladores: brazos articulados.</p>
+
+<p>* Humanoides: imitan el cuerpo humano.</p>
+
+<p>* Educativos: diseñados para aprender conceptos básicos.</p>
+		
+				</div><!--cierra class1-->
+	</div><!--Cierran ficha 4-->
+	
+</div><!--cierra tabs-->
+					
+					
+			</div><!--cierra centro-->
+		
+		
+	<div id="pie">
+  <div id="pie-contenido">
+    <p class="frase">Vázquez Yessica — “La tecnología no reemplaza al docente, lo potencia”.</p>
+
+    <div id="redes">
+      <p>Seguinos en nuestras redes:</p>
+      <ul>
+        <li><a href="https://www.facebook.com/facebook/" target="_blank"><img src="img/facebook.png" alt="Facebook" width="35" height="35"></a></li>
+        <li><a href="https://www.youtube.com/" target="_blank"><img src="img/youtube.png" alt="YouTube" width="35" height="35"></a></li>
+        <li><a href="https://x.com/" target="_blank"><img src="img/x.png" alt="X" width="35" height="35"></a></li>
+        <li><a href="https://www.instagram.com/?flo=true" target="_blank"><img src="img/instagram.png" alt="Instagram" width="35" height="35"></a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy">© 2025 Todos los derechos reservados</p>
+</div>
+	</div><!--cierra contenedor-->
+
+
+		<script src="jquery/external/jquery/jquery.js"></script>
+<script src="jquery/jquery-ui.js"></script>
+<script>
+$( "#accordion" ).accordion();
+	$( "#tabs" ).tabs();
+
+	</script>
+	
+</body>
+</html>

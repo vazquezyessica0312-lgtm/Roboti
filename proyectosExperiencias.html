@@ -1,0 +1,317 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Proyectos</title>
+<link href="estilos.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<!-- CONTENEDOR GENERAL DE TODA LA PÁGINA -->
+	<div id="contenedor">
+
+		<div id="encabezado">
+
+			<!-- LIBRERÍAS JQUERY Y JSSOR (para el slider de imágenes) -->
+			<script type="text/javascript" src="jquery-slider/js/jquery-1.9.1.min.js"></script>
+			<script type="text/javascript" src="jquery-slider/js/jssor.js"></script>
+			<script type="text/javascript" src="jquery-slider/js/jssor.slider.js"></script>
+
+			<!-- CONFIGURACIÓN DEL SLIDER -->
+			<script>
+				jQuery(document).ready(function ($) {
+
+				
+					var _SlideshowTransitions = [
+						
+						{ $Duration: 1300, x: -0.3, $During: { $Left: [0.3, 0.7] }, $Easing: { $Left: $JssorEasing$.$EaseInCubic, $Opacity: $JssorEasing$.$EaseLinear }, $Opacity: 2 },
+						
+						{ $Duration: 1300, x: 0.3, $SlideOut: true, $Easing: { $Left: $JssorEasing$.$EaseInCubic, $Opacity: $JssorEasing$.$EaseLinear }, $Opacity: 2 }
+					];
+
+					// OPCIONES PRINCIPALES DEL SLIDER
+					var options = {
+						$AutoPlay: true,              // El slider se reproduce automáticamente
+						$AutoPlayInterval: 4000,      // Tiempo entre imágenes (4 segundos)
+						$PauseOnHover: 1,             // Pausa cuando el mouse pasa por arriba
+						$ArrowKeyNavigation: true,    // Permite moverse con las flechas del teclado
+						$SlideDuration: 500,          // Duración de la transición (0.5 segundos)
+						$SlideSpacing: 0,             // Espacio entre imágenes
+						$DisplayPieces: 1,            // Muestra una imagen a la vez
+						$PlayOrientation: 1,          // Movimiento horizontal
+						$DragOrientation: 3,          // Permite arrastrar en ambas direcciones
+
+						// Opciones de los distintos navegadores (balas, flechas, miniaturas)
+						$SlideshowOptions: {
+							$Class: $JssorSlideshowRunner$,
+							$Transitions: _SlideshowTransitions,
+							$TransitionsOrder: 1,
+							$ShowLink: true
+						},
+						$BulletNavigatorOptions: {
+							$Class: $JssorBulletNavigator$,
+							$ChanceToShow: 2,
+							$SpacingX: 10,
+							$SpacingY: 10
+						},
+						$ArrowNavigatorOptions: {
+							$Class: $JssorArrowNavigator$,
+							$ChanceToShow: 2,
+							$AutoCenter: 2
+						},
+						$ThumbnailNavigatorOptions: {
+							$Class: $JssorThumbnailNavigator$,
+							$ChanceToShow: 2,
+							$ActionMode: 0,
+							$DisableDrag: true
+						}
+					};
+
+					// CREA EL SLIDER CON LAS OPCIONES ANTERIORES
+					var jssor_sliderb = new $JssorSlider$("sliderb_container", options);
+
+					// ---------- CÓDIGO RESPONSIVE ----------
+					function ScaleSlider() {
+						var parentWidth = jssor_sliderb.$Elmt.parentNode.clientWidth;
+						if (parentWidth)
+							jssor_sliderb.$ScaleWidth(Math.min(parentWidth, 1300));
+						else
+							window.setTimeout(ScaleSlider, 30);
+					}
+
+					ScaleSlider();
+					$(window).bind("load", ScaleSlider);
+					$(window).bind("resize", ScaleSlider);
+					$(window).bind("orientationchange", ScaleSlider);
+				});
+			</script>
+
+			<!-- ================= SLIDER DE IMÁGENES ================= -->
+			<div id="sliderb_container" style="position: relative; margin: 0 auto; width: 1300px;
+				height: 250px; overflow: hidden;">
+
+				<!-- Pantalla de carga -->
+				<div u="loading" style="position: absolute; top: 0px; left: 0px;">
+					<div style="filter: alpha(opacity=70); opacity:0.7; background-color: #000; width: 100%;height:100%;"></div>
+					<div style="background: url(jquery-slider/img/loading.gif) no-repeat center center;
+						width: 100%;height:100%;"></div>
+				</div>
+
+				<!-- Contenedor de las diapositivas -->
+				<div u="slides" style="cursor: move; position: absolute; left: 0px; top: 0px; width: 1300px; height: 250px; overflow: hidden;">
+					<!-- Cada div es una imagen del slider -->
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider1.png"/></div>
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider2.png"/></div>
+						
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider3.png"/>
+						</div>
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider4.png"/>
+	
+				</div>
+
+				<!-- Navegador de miniaturas (parte inferior del slider) -->
+				<!--<div u="thumbnavigator" style="position: absolute; bottom: 0px; left: 0px; height:45px; width:900px;">
+					<div style="opacity:0.4; background-color: #000000; width: 100%; height: 100%;"></div>
+					<div u="slides">
+						<div u="prototype" style="POSITION: absolute; WIDTH: 600px; HEIGHT: 45px;">
+							<div u="thumbnailtemplate" style="font-family: verdana; color:#fff; line-height: 45px; font-size:20px; padding-left:10px;"></div>
+						</div>
+					</div>
+				</div>-->
+
+				<!-- Navegador puntitos -->
+				<style>
+					.jssorb01 { position: absolute; }
+					.jssorb01 div, .jssorb01 div:hover, .jssorb01 .av {
+						width: 12px; height: 12px; opacity: .7; cursor: pointer; border: #000 1px solid;
+					}
+					.jssorb01 div { background-color: gray; }
+					.jssorb01 div:hover, .jssorb01 .av:hover { background-color: #d3d3d3; }
+					.jssorb01 .av { background-color: #fff; }
+					.jssorb01 .dn, .jssorb01 .dn:hover { background-color: #555555; }
+				</style>
+				<div u="navigator" class="jssorb01" style="bottom: 16px; right: 10px;">
+					<div u="prototype"></div>
+				</div>
+
+				<!-- Flechas izquierda/derecha del slider -->
+				<style>
+					.jssora05l, .jssora05r {
+						display: block;
+						position: absolute;
+						width: 40px;
+						height: 40px;
+						cursor: pointer;
+						background: url(jquery-slider/img/a17.png) no-repeat;
+						overflow: hidden;
+					}
+					.jssora05l { background-position: -10px -40px; }
+					.jssora05r { background-position: -70px -40px; }
+					.jssora05l:hover { background-position: -130px -40px; }
+					.jssora05r:hover { background-position: -190px -40px; }
+					.jssora05l.jssora05ldn { background-position: -250px -40px; }
+					.jssora05r.jssora05rdn { background-position: -310px -40px; }
+				</style>
+
+				<!-- Botones de navegación del slider -->
+				<span u="arrowleft" class="jssora05l" style="top: 123px; left: 8px;"></span>
+				<span u="arrowright" class="jssora05r" style="top: 123px; right: 8px;"></span>
+
+				<a style="display: none" href="http://www.jssor.com">Image Slider</a>
+			</div>
+		</div>
+		<!-- =================== FIN ENCABEZADO =================== -->
+
+		<!-- =================== MENÚ DE NAVEGACIÓN =================== -->
+		<div id="botonera">
+			<ul>
+				<li><a href="index.html">INICIO</a></li>
+				<li><a href="robotica.html">ROBÓTICA</a></li>
+				<li><a href="impresion3D.html">IMPRESIÓN 3D</a></li>
+				
+				<li><a href="proyectosExperiencias.html">PROYECTOS</a></li>
+				<li><a href="recursosContacto.html">CONTACTO</a></li>
+			</ul>
+		</div>
+	
+		      <div id="centro">
+
+            <div id="caja1proyectos">
+                <h2>Proyectos: Innovar con propósito   🗂️</h2>
+                <p>Los proyectos combinan todo lo aprendido: diseño, programación, colaboración y creatividad.</p>
+			
+                <p>En esta sección se presentan ideas que integran robótica e impresión 3D en propuestas simples y aplicables en el aula. Cada actividad invita a experimentar, probar y mejorar, permitiendo que los estudiantes transformen una idea en un prototipo real. Son proyectos flexibles, pensados para adaptarse a distintos niveles y para fomentar la imaginación y la resolución de problemas.</p>
+            </div>
+
+            <div id="caja2proyectos">
+                <div class="bloque">
+                    <h3>🤖Robot seguidor de línea:</h3>
+                    <p>sigue un recorrido usando sensores de luz y permite trabajar nociones básicas de automatización.</p>
+                </div>
+
+                <div class="bloque">
+                    <h3>🦾Brazo robótico impreso en 3D:</h3>
+                    <p>controlado con servomotores y Arduino, ideal para explorar movimientos y tareas simples.</p>
+                </div>
+
+                <div class="bloque">
+                    <h3>❤️ Prótesis solidarias:</h3>
+                    <p>creadas con impresión 3D para apoyar a personas con movilidad reducida, un uso social de la tecnología.</p>
+                </div>
+            </div>
+				  
+				  
+				  
+				  
+		<div id="sliderb_container2" style="position: relative; margin: 0 auto; width: 1200px;
+    height: 600px; overflow: hidden;">
+
+    <!-- Loading Screen -->
+    <div u="loading" style="position: absolute; top: 0px; left: 0px;">
+        <div style="filter: alpha(opacity=70); opacity:0.7; background-color: #000; 
+            width: 100%; height:100%;"></div>
+        <div style="background: url(jquery-slider/img/loading.gif) no-repeat center center;
+            width: 100%; height:100%;"></div>
+    </div>
+
+    <!-- Slides -->
+    <div u="slides" style="cursor: move; position: absolute; left: 0px; top: 0px;
+        width: 1300px; height: 700px; overflow: hidden;">
+        
+        <div>
+            <img u=image src="jquery-slider/img/productos/slider1.png" 
+                 style="width:1300px; height:700px;" />
+        </div>
+
+        <div>
+            <img u=image src="jquery-slider/img/productos/slider2.png" 
+                 style="width:1300px; height:700px;" />
+        </div>
+
+        <div>
+            <img u=image src="jquery-slider/img/productos/slider3.png" 
+                 style="width:1300px; height:700px;" />
+        </div>
+
+        <div>
+            <img u=image src="jquery-slider/img/productos/slider4.png" 
+                 style="width:1300px; height:700px;" />
+        </div>
+    </div>
+
+    <!-- Flechas -->
+    <style>
+        .jssora05l, .jssora05r {
+            display: block;
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            background: url(jquery-slider/img/a17.png) no-repeat;
+            overflow: hidden;
+        }
+        .jssora05l { background-position: -10px -40px; }
+        .jssora05r { background-position: -70px -40px; }
+        .jssora05l:hover { background-position: -130px -40px; }
+        .jssora05r:hover { background-position: -190px -40px; }
+        .jssora05l.jssora05ldn { background-position: -250px -40px; }
+        .jssora05r.jssora05rdn { background-position: -310px -40px; }
+    </style>
+
+    <!-- Botones de navegación -->
+    <span u="arrowleft" class="jssora05l" style="top: 330px; left: 8px;"></span>
+    <span u="arrowright" class="jssora05r" style="top: 330px; right: 8px;"></span>
+</div>
+
+<script>
+jQuery(document).ready(function ($) {
+
+    var options2 = {
+        $AutoPlay: true,
+        $SlideDuration: 500,
+        $DragOrientation: 3
+    };
+
+    var jssor_sliderb2 = new $JssorSlider$("sliderb_container2", options2);
+
+});
+</script>
+				  <script>
+jQuery(document).ready(function ($) {
+
+    var options2 = {
+        $AutoPlay: true,
+        $SlideDuration: 500,
+        $DragOrientation: 3
+    };
+
+    var jssor_sliderb2 = new $JssorSlider$("sliderb_container2", options2);
+
+});
+</script>
+<!-- =================== PIE DE PÁGINA =================== -->
+<div id="pie">
+  <div id="pie-contenido">
+    <p class="frase">Vázquez Yessica — “La tecnología no reemplaza al docente, lo potencia”.</p>
+
+    <div id="redes">
+      <p>Seguinos en nuestras redes:</p>
+      <ul>
+        <li><a href="https://www.facebook.com/facebook/" target="_blank"><img src="img/facebook.png" alt="Facebook" width="35" height="35"></a></li>
+        <li><a href="https://www.youtube.com/" target="_blank"><img src="img/youtube.png" alt="YouTube" width="35" height="35"></a></li>
+        <li><a href="https://x.com/" target="_blank"><img src="img/x.png" alt="X" width="35" height="35"></a></li>
+        <li><a href="https://www.instagram.com/?flo=true" target="_blank"><img src="img/instagram.png" alt="Instagram" width="35" height="35"></a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy">© 2025 Todos los derechos reservados</p>
+</div>
+	</div><!-- cierra contenedor -->
+	
+	
+</body>
+</html>

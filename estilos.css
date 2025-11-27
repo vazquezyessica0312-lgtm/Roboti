@@ -1,0 +1,646 @@
+@charset "utf-8";
+/* CSS Document */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap');
+
+* {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color:#C0C9D8;
+
+    color: #333;
+}
+
+#contenedor {
+    width: 1300px;
+    margin: 0 auto;
+    background-color:#E2E7F1;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+/* ===== ENCABEZADO ===== */
+#encabezado{
+	 width: 1300px;
+	 height: 250px;
+}
+
+/* ===== MENÚ PRINCIPAL ===== */
+#botonera {
+  height: 45px;
+  background-color: #1e2a44; 
+}
+
+#botonera ul {
+     width: 1300px;
+  margin: auto;
+}
+
+#botonera li {
+  width: 19%;
+  float: left;
+  line-height: 45px;
+  text-align: center;
+  list-style-type: none;
+}
+
+#botonera ul li a {
+  color: white;
+   font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+#botonera ul li a:hover {
+  color:#0866FF;
+	font-weight: 750;
+
+}
+
+/* ===== SECCIÓN CENTRAL ===== */
+#centro {
+   height: 1120px;
+    background-color:#E2E7F1;
+padding: 30px;
+}
+
+/* ===== CAJA 1 ===== */
+#caja1index {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 25px;
+
+}
+
+#caja1index h2 {
+    color: #004e92;
+    margin-bottom: 10px;
+}
+
+#caja1index p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ===== CAJA 2 (3 BLOQUES) ===== */
+#caja2index {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 50px;
+}
+#caja2index div{
+   margin: 0 0 15px 0;  /* separación entre cajitas */
+   padding: 5px;
+   border-radius: 8px;
+  box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+}
+
+.bloque {
+    width: 30%;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.bloque h3 {
+    color: #004e92;
+    margin-bottom: 10px;
+}
+
+.bloque p {
+    font-size: 15px;
+    line-height: 1.5;
+}
+.bloque:hover{
+ box-shadow: 8px 8px 8px 9px rgba(0, 0, 255, 0.4);
+transform: scale(1.1);
+}
+
+/* ===== VIDEO ===== */
+#video {
+    text-align: center;
+}
+
+#video h2 {
+    color: #004e92;
+    margin-bottom: 20px;
+}
+
+#video iframe {
+    max-width: 100%;
+    border-radius: 6px;
+}
+
+
+#caja11index, #caja22index {
+    display: block;
+}
+
+
+#caja11index h2 {
+    color: #004e92;
+    margin:0px 0px 15px;	
+}
+#caja22index h4 {
+    color: #004e92;
+    margin-bottom: 10px;
+	background-color: #C0C9D8;
+	text-align:center;
+}
+
+
+#caja22index ul li a {
+    font-size: 16px;
+    line-height: 1.6;
+	text-align:justify;
+}
+
+
+#caja22index ul li {
+  list-style-image: url("img/check.png");
+margin-left: 55px;
+}
+
+#caja11index p, #caja22index p {
+    font-size: 16px;
+    line-height: 1.6;
+	   text-align:justify;
+}
+
+#caja11index {
+    float: left;
+    width: 60%; /* ocupa más espacio */
+}
+
+
+#caja22index {
+    float: left;
+    width: 30%; /* ocupa menos espacio */
+    margin-left: 5%; /* separación entre ambas */
+	
+
+}
+#caja22index div {
+   background-color: white;
+   margin: 0 0 15px 0;  /* separación entre cajitas */
+   padding: 15px;
+   border-radius: 8px;
+  /* box-shadow: 0px 2px 5px rgba(0,0,0,0.2);*/
+}
+#caja22index div p {
+   font-size: 13px;
+   line-height: 20px;
+   text-align:center;
+   margin: 10px 0 0 0;
+   color: #333;
+}
+
+
+
+#accordion {
+	margin-top: 30px;
+width: 100%;
+		height: 50%;
+
+}
+
+
+/* Texto al costado derecho, sin ancho fijo */
+.textos{
+	width: 700px;
+	height: 150px;
+	float: right;
+	margin-right: 20px;
+	margin-top: 50px;
+}
+.textos p{
+	font-family: "Libertinus Serif", serif;
+	font-size: 20px;
+	color:#1E2A44;
+	line-height: 30px;
+	
+	text-align: justify;
+	
+
+}
+
+
+
+/* Imagen a la izquierda, con tamaño proporcional */
+#accordion img {
+	width: 20%;           /* tamaño relativo al ancho del contenedor */
+	height: auto;
+	float: left;
+	border-radius: 8px;
+margin-left: 60px;
+}
+
+#accordion p {
+	font-family: "Libertinus Serif", serif; 
+	font-size: 18px;
+	color:rgba(0,92,175,1.00);
+	text-align: justify; 
+}
+
+h2 .demoHeaders{
+	color: #004e92;
+    margin-bottom: 30px;
+	text-align: center;
+	
+}
+
+/* ===== CAJAS ROBOTICA ===== */
+
+
+#caja1robotica {
+  width: 800px;
+  float: left;
+  margin-left: 28px;
+  margin-top: 20px;
+}
+
+#caja1robotica p {
+  font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+	    line-height: 1.6;
+
+  text-align: justify;
+  margin-bottom: 5px;
+  margin-top: 20px;
+  margin-left: 20px;
+}
+
+img {
+  display: block;
+  margin: auto;
+	margin-bottom: 30px;
+
+}
+
+#caja2robotica {
+  width: 340px;
+  float: right;
+  margin-right: 20px;
+ 
+}
+
+#caja2robotica div {
+  background-color: white;
+  margin: 0 0 15px 0;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+#caja2robotica div p {
+  font-size: 15px;
+  line-height: 20px;
+	
+  text-align: justify;
+  margin: 10px 0 0 0;
+  color: #333;
+}
+
+.cajasrobotica:hover {
+  box-shadow: 3px 3px 3px 4px rgba(0, 92, 175, 0.4);
+  transform: scale(1.1);
+}
+
+/* ===== TÍTULOS ===== */
+h1 {
+  color: #144673;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 30px;
+  margin-top: 10px;
+  text-align: left;
+  line-height: 40px;
+  background-color: #C0C9D8;
+}
+
+h2 {
+    color: #004e92;
+
+    margin:0px 0px 20px;	
+		  text-align: center;
+
+}
+
+
+
+h3, h4 {
+color: rgba(140,74,146,1.00);
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  margin-top: 10px;
+  margin-left: 15px;
+}
+
+#tabs { margin-top: 30px; 
+height: 400px;}
+#tabs img { width: 25%; /* tamaño relativo al ancho del contenedor */ 
+	height: auto; 
+	float: left; margin: 10px 2% 10px 2%; /* margen lateral proporcional */
+	border-radius: 8px; } 
+.textos{ 
+	width: 600px;
+	height: 150px;
+	float: right;
+	margin-right: 20px; 
+	margin-top:85px; }
+.textos p{ font-family: "Libertinus Serif", serif; 
+	font-size: 18px;
+	color:rgba(0,92,175,1.00);
+	line-height: 20px;
+	text-align: justify; }
+
+/* ===== CAJAS ROBOTICA ===== */
+
+
+/* ===== PIE ===== */
+
+
+#pie {
+    background-color: #1e2a44;   /* azul oscuro elegante */
+    color: white;
+    text-align: center;
+    padding: 30px 20px 10px 20px;
+    margin: 0 auto;
+
+
+}
+
+#pie-contenido {
+    margin-bottom: 15px;
+}
+
+#pie .frase {
+    font-style: italic;
+    font-size: 15px;
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+/* Redes sociales */
+#redes p {
+    margin-bottom: 10px;
+	color:#ccc;
+}
+
+#redes ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#redes li {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+#redes img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    transition: 0.3s;
+    border: 2px solid transparent;
+}
+
+#redes img:hover {
+    transform: scale(1.1);
+}
+
+.copy {
+    font-size: 13px;
+    color: #ccc;
+    border-top: 1px solid #3a4b68;
+    margin-top: 20px;
+    padding-top: 10px;
+}
+
+	section{
+		height: 500px;
+	
+	}
+	article{
+		margin-left: 80px;
+		width: 400px;
+	height: 300px;
+		float:left;
+	}
+	form input, form textarea{
+		width: 90%;
+	}
+
+article form{
+	border:solid 4px #1E6C94;
+	border-radius: 20px;
+	margin:20px auto;
+}
+form label{
+	font-family: "Open Sans", sans-serif;
+	font-size: 14px;
+	color:#0C8BBD;
+	font-weight: 600;
+	margin-top:10px;
+	margin-bottom: 10px;
+	margin-left:10px;
+	display: block;
+}
+form input{
+	width: 350px;
+	border: solid 2px #1E6C94;
+	height: 30px;
+	border-radius: 20px;
+	color:black;
+ 	margin-left: 10px;
+	padding-left: 5px;
+	background-color:#B0C5F0;
+}
+form textarea{
+	width: 350px;
+	border: solid 2px #1E6C94;
+	border-radius: 20px;
+	color:#1E6C94;
+ 	margin-left: 10px;
+	padding-left: 5px;
+	background-color:#B0C5F0;
+}
+#enviar, #restablecer{
+	width: 130px;
+	height: 40px;
+	background-color:#1F7FC4;
+	color:white;
+	font-family: "Open Sans", sans-serif;
+	font-size: 15px;
+	text-transform: uppercase;
+	margin-left: 25px;
+	margin-top:20px;
+	margin-bottom: 20px;
+}
+article h3{
+	font-family: "Original Surfer", sans-serif;
+	font-size: 20px;
+	text-align:center;
+	margin-top:15px;
+	font-weight: 600;
+	text-shadow: -1px 0px 3px rgba(217, 0, 0, 1);
+}
+
+#contacto{
+	width: 450px;
+	float: right;
+	margin-right: 310px;
+}
+
+#contacto img{
+	border-radius: 20px;
+		margin:24px auto;
+box-shadow: 0 0 10px 20px #C0C9D8;
+}
+
+
+
+
+
+#caja11, #caja22 {
+    display: block;
+}
+
+
+#caja11 h2 {
+    color: #004e92;
+    margin-bottom: 10px;
+}
+#caja22 h4 {
+    color: #004e92;
+    margin-bottom: 10px;
+	background-color: #C0C9D8;
+	text-align:center;
+}
+
+
+#caja22 ul li a {
+    font-size: 16px;
+    line-height: 1.6;
+	text-align:center;
+}
+
+#caja11 p, #caja22 p {
+    font-size: 16px;
+    line-height: 1.6;
+	   text-align:center;
+}
+
+#caja11 {
+    float: left;
+    width: 60%; /* ocupa más espacio */
+}
+
+
+#caja22 {
+    float: left;
+    width: 30%; /* ocupa menos espacio */
+    margin-left: 5%; /* separación entre ambas */
+	
+
+}
+#caja22 div {
+   background-color: white;
+   margin: 0 0 15px 0;  /* separación entre cajitas */
+   padding: 15px;
+   border-radius: 8px;
+  /* box-shadow: 0px 2px 5px rgba(0,0,0,0.2);*/
+}
+#caja22 div p {
+   font-size: 13px;
+   line-height: 20px;
+   text-align:center;
+   margin: 10px 0 0 0;
+   color: #333;
+}
+
+
+#caja22 ul li a {
+    font-size: 16px;
+    line-height: 1.6;
+	text-align:justify;
+}
+
+
+#caja22 ul li {
+  list-style-image: url("img/check.png");
+margin-left: 155px;
+}
+
+
+
+/* ===== proyectos ===== */
+#caja1proyectos {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 25px;
+
+}
+
+#caja1proyectos h2 {
+    color: #004e92;
+    margin-bottom: 10px;
+		text-align: justify;
+	  background-color: #C0C9D8;
+
+
+}
+
+#caja1proyectos p {
+    font-size: 16px;
+    line-height: 1.6;
+	text-align: justify;
+}
+
+/* ===== CAJA 2 (3 BLOQUES) ===== */
+#caja2proyectos {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 50px;
+}
+#caja2proyectos div{
+   margin: 0 0 15px 0;  /* separación entre cajitas */
+   padding: 5px;
+   border-radius: 8px;
+  box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+}
+
+.bloque {
+    width: 30%;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.bloque h3 {
+    color: #004e92;
+    margin-bottom: 10px;
+}
+
+.bloque p {
+    font-size: 15px;
+    line-height: 1.5;
+}
+.bloque:hover{
+ box-shadow: 8px 8px 8px 9px rgba(0, 0, 255, 0.4);
+transform: scale(1.1);
+}
+
+

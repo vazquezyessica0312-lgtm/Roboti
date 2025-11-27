@@ -1,0 +1,282 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Robótica e Impresión 3D</title>
+<link href="estilos.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<!-- CONTENEDOR GENERAL DE TODA LA PÁGINA -->
+	<div id="contenedor">
+
+		<!-- =================== ENCABEZADO =================== -->
+		<div id="encabezado">
+
+			<!-- LIBRERÍAS JQUERY Y JSSOR (para el slider de imágenes) -->
+			<script type="text/javascript" src="jquery-slider/js/jquery-1.9.1.min.js"></script>
+			<script type="text/javascript" src="jquery-slider/js/jssor.js"></script>
+			<script type="text/javascript" src="jquery-slider/js/jssor.slider.js"></script>
+
+			<!-- CONFIGURACIÓN DEL SLIDER -->
+			<script>
+				jQuery(document).ready(function ($) {
+
+				
+					var _SlideshowTransitions = [
+						
+						{ $Duration: 1300, x: -0.3, $During: { $Left: [0.3, 0.7] }, $Easing: { $Left: $JssorEasing$.$EaseInCubic, $Opacity: $JssorEasing$.$EaseLinear }, $Opacity: 2 },
+						
+						{ $Duration: 1300, x: 0.3, $SlideOut: true, $Easing: { $Left: $JssorEasing$.$EaseInCubic, $Opacity: $JssorEasing$.$EaseLinear }, $Opacity: 2 }
+					];
+
+					// OPCIONES PRINCIPALES DEL SLIDER
+					var options = {
+						$AutoPlay: true,              // El slider se reproduce automáticamente
+						$AutoPlayInterval: 4000,      // Tiempo entre imágenes (4 segundos)
+						$PauseOnHover: 1,             // Pausa cuando el mouse pasa por arriba
+						$ArrowKeyNavigation: true,    // Permite moverse con las flechas del teclado
+						$SlideDuration: 500,          // Duración de la transición (0.5 segundos)
+						$SlideSpacing: 0,             // Espacio entre imágenes
+						$DisplayPieces: 1,            // Muestra una imagen a la vez
+						$PlayOrientation: 1,          // Movimiento horizontal
+						$DragOrientation: 3,          // Permite arrastrar en ambas direcciones
+
+						// Opciones de los distintos navegadores (balas, flechas, miniaturas)
+						$SlideshowOptions: {
+							$Class: $JssorSlideshowRunner$,
+							$Transitions: _SlideshowTransitions,
+							$TransitionsOrder: 1,
+							$ShowLink: true
+						},
+						$BulletNavigatorOptions: {
+							$Class: $JssorBulletNavigator$,
+							$ChanceToShow: 2,
+							$SpacingX: 10,
+							$SpacingY: 10
+						},
+						$ArrowNavigatorOptions: {
+							$Class: $JssorArrowNavigator$,
+							$ChanceToShow: 2,
+							$AutoCenter: 2
+						},
+						$ThumbnailNavigatorOptions: {
+							$Class: $JssorThumbnailNavigator$,
+							$ChanceToShow: 2,
+							$ActionMode: 0,
+							$DisableDrag: true
+						}
+					};
+
+					// CREA EL SLIDER CON LAS OPCIONES ANTERIORES
+					var jssor_sliderb = new $JssorSlider$("sliderb_container", options);
+
+					// ---------- CÓDIGO RESPONSIVE ----------
+					function ScaleSlider() {
+						var parentWidth = jssor_sliderb.$Elmt.parentNode.clientWidth;
+						if (parentWidth)
+							jssor_sliderb.$ScaleWidth(Math.min(parentWidth, 1300));
+						else
+							window.setTimeout(ScaleSlider, 30);
+					}
+
+					ScaleSlider();
+					$(window).bind("load", ScaleSlider);
+					$(window).bind("resize", ScaleSlider);
+					$(window).bind("orientationchange", ScaleSlider);
+				});
+			</script>
+
+			<!-- ================= SLIDER DE IMÁGENES ================= -->
+			<div id="sliderb_container" style="position: relative; margin: 0 auto; width: 1300px;
+				height: 250px; overflow: hidden;">
+
+				<!-- Pantalla de carga -->
+				<div u="loading" style="position: absolute; top: 0px; left: 0px;">
+					<div style="filter: alpha(opacity=70); opacity:0.7; background-color: #000; width: 100%;height:100%;"></div>
+					<div style="background: url(jquery-slider/img/loading.gif) no-repeat center center;
+						width: 100%;height:100%;"></div>
+				</div>
+
+				<!-- Contenedor de las diapositivas -->
+				<div u="slides" style="cursor: move; position: absolute; left: 0px; top: 0px; width: 1300px; height: 250px; overflow: hidden;">
+					<!-- Cada div es una imagen del slider -->
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider1.png"/></div>
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider2.png"/></div>
+						
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider3.png"/>
+						</div>
+					<div>
+						<img u=image src="jquery-slider/img/productos/slider4.png"/>
+	
+				</div>
+
+				<!-- Navegador de miniaturas (parte inferior del slider) -->
+				<!--<div u="thumbnavigator" style="position: absolute; bottom: 0px; left: 0px; height:45px; width:900px;">
+					<div style="opacity:0.4; background-color: #000000; width: 100%; height: 100%;"></div>
+					<div u="slides">
+						<div u="prototype" style="POSITION: absolute; WIDTH: 600px; HEIGHT: 45px;">
+							<div u="thumbnailtemplate" style="font-family: verdana; color:#fff; line-height: 45px; font-size:20px; padding-left:10px;"></div>
+						</div>
+					</div>
+				</div>-->
+
+				<!-- Navegador puntitos -->
+				<style>
+					.jssorb01 { position: absolute; }
+					.jssorb01 div, .jssorb01 div:hover, .jssorb01 .av {
+						width: 12px; height: 12px; opacity: .7; cursor: pointer; border: #000 1px solid;
+					}
+					.jssorb01 div { background-color: gray; }
+					.jssorb01 div:hover, .jssorb01 .av:hover { background-color: #d3d3d3; }
+					.jssorb01 .av { background-color: #fff; }
+					.jssorb01 .dn, .jssorb01 .dn:hover { background-color: #555555; }
+				</style>
+				<div u="navigator" class="jssorb01" style="bottom: 16px; right: 10px;">
+					<div u="prototype"></div>
+				</div>
+
+				<!-- Flechas izquierda/derecha del slider -->
+				<style>
+					.jssora05l, .jssora05r {
+						display: block;
+						position: absolute;
+						width: 40px;
+						height: 40px;
+						cursor: pointer;
+						background: url(jquery-slider/img/a17.png) no-repeat;
+						overflow: hidden;
+					}
+					.jssora05l { background-position: -10px -40px; }
+					.jssora05r { background-position: -70px -40px; }
+					.jssora05l:hover { background-position: -130px -40px; }
+					.jssora05r:hover { background-position: -190px -40px; }
+					.jssora05l.jssora05ldn { background-position: -250px -40px; }
+					.jssora05r.jssora05rdn { background-position: -310px -40px; }
+				</style>
+
+				<!-- Botones de navegación del slider -->
+				<span u="arrowleft" class="jssora05l" style="top: 123px; left: 8px;"></span>
+				<span u="arrowright" class="jssora05r" style="top: 123px; right: 8px;"></span>
+
+				<a style="display: none" href="http://www.jssor.com">Image Slider</a>
+			</div>
+		</div>
+		<!-- =================== FIN ENCABEZADO =================== -->
+
+		<!-- =================== MENÚ DE NAVEGACIÓN =================== -->
+		<div id="botonera">
+			<ul>
+				<li><a href="index.html">INICIO</a></li>
+				<li><a href="robotica.html">ROBÓTICA</a></li>
+				<li><a href="impresion3D.html">IMPRESIÓN 3D</a></li>
+				
+				<li><a href="proyectosExperiencias.html">PROYECTOS</a></li>
+				<li><a href="recursosContacto.html">CONTACTO</a></li>
+			</ul>
+		</div>
+	
+		      <div id="centro">
+
+            <div id="caja1index">
+                <h2>Robótica e Impresión 3D: Innovar, crear y aprender</h2>
+                <p>La robótica y la impresión 3D no son solo herramientas, son nuevas formas de entender cómo aprendemos y cómo construimos conocimiento. En un mundo donde la tecnología cambia constantemente, estas disciplinas invitan a desarrollar el pensamiento crítico, la creatividad y la capacidad de resolver problemas reales.
+En esta página te proponemos un recorrido por el universo tecnológico que combina programación, electrónica, diseño y fabricación digital.</p>
+            </div>
+
+            <div id="caja2index">
+                <div class="bloque">
+                    <h3>🤖 Robótica Educativa</h3>
+                    <p>Construí, programá y aprendé sobre sensores, motores y controladores de forma divertida y práctica.</p>
+                </div>
+
+                <div class="bloque">
+                    <h3>🧩 Impresión 3D</h3>
+                    <p>Diseñá e imprimí objetos reales que podés usar en proyectos educativos o personales.</p>
+                </div>
+
+                <div class="bloque">
+                    <h3>💡 Innovación y Tecnología</h3>
+                    <p>Descubrí cómo estas herramientas desarrollan las habilidades del futuro en estudiantes y docentes.</p>
+                </div>
+            </div>
+				  
+				  
+				  
+				  
+				  <div id="caja11index">
+   <h2>La tecnología como motor del aprendizaje</h2>
+  <p>La educación del siglo XXI no se basa únicamente en transmitir información, sino en enseñar a pensar, experimentar y crear.
+La robótica permite que los estudiantes aprendan construyendo, mientras que la impresión 3D les da la posibilidad de materializar ideas que antes solo existían en su imaginación.
+Estas experiencias transforman la escuela en un laboratorio de innovación, donde los errores son parte del proceso y el trabajo colaborativo se vuelve esencial.</p>
+<p>💬 “El aprendizaje más profundo ocurre cuando los estudiantes hacen cosas con sus propias manos y mentes.”</p>
+					  <br>
+					   <br>
+					  <br>
+	<div id="video">
+                <h2>Experimentá la educación del futuro</h2>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/D6haHI0QDxw?si=aCd5qH_kKrssk2pC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+	
+			</div><!--cierra caja1.1-->
+							<div id="caja22index">	
+<h4>Objetivos del sitio</h4>	
+	<ul>
+				<li><a>Acercar conceptos básicos y avanzados sobre robótica e impresión 3D.</a></li>
+				<li><a>Brindar recursos y ejemplos de aplicación educativa.</a></li>
+		<li><a>Mostrar proyectos reales creados con estas tecnologías.</a></li>
+		<li><a>Fomentar una mirada crítica y responsable sobre el uso de la tecnología.</a></li>
+		<li><a>Promover la inclusión digital y la innovación en el aula.
+		</a></li>
+			</ul>
+<br>
+<h4>¿Por qué aprender robótica e impresión 3D?</h4>				
+<p>Aprender estas disciplinas implica desarrollar múltiples habilidades: </p>
+								
+	<ul>
+		<li><a>Lógicas y matemáticas: al programar y planificar diseños.</a></li>
+		
+		<li><a>Creativas: al imaginar soluciones y prototipos.</a></li>
+		
+		<li><a>Sociales: al trabajar en equipo y comunicar resultados.</a></li>
+		
+		<li><a>Técnicas: al usar software, herramientas y dispositivos.</a></li>
+		
+			</ul>
+								
+<p>La robótica y la impresión 3D abren un puente entre la teoría y la práctica, entre la escuela y el mundo real.</p>
+			</div><!--cierra caja2.2-->
+				  
+				  
+				  
+
+            
+
+        </div>
+
+		
+<!-- =================== PIE DE PÁGINA =================== -->
+<div id="pie">
+  <div id="pie-contenido">
+    <p class="frase">Vázquez Yessica — “La tecnología no reemplaza al docente, lo potencia”.</p>
+<div id="redes">
+  
+  <p>Seguinos en nuestras redes:</p>
+      <ul>
+        <li><a href="https://www.facebook.com/facebook/" target="_blank"><img src="img/facebook.png" alt="Facebook" width="35" height="35"></a></li>
+        <li><a href="https://www.youtube.com/" target="_blank"><img src="img/youtube.png" alt="YouTube" width="35" height="35"></a></li>
+        <li><a href="https://x.com/" target="_blank"><img src="img/x.png" alt="X" width="35" height="35"></a></li>
+        <li><a href="https://www.instagram.com/?flo=true" target="_blank"><img src="img/instagram.png" alt="Instagram" width="35" height="35"></a></li>
+      </ul>
+  </div>
+  </div>
+  <p class="copy">© 2025 Todos los derechos reservados</p>
+</div>
+	</div><!-- cierra contenedor -->
+	
+	
+</body>
+</html>
